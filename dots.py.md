@@ -93,14 +93,11 @@ def convert(self, filename, debug=False, slow_mode=False):
 14
 >>> y
 8
->>> img = [[]]
+>>> img = [[True if random.random() < 0.65 else False] for _ in range(y)]
 >>> for t in range(y):
-...     for _ in range(x):
+...     for _ in range(x - 1):
 ...             img[t].append(True if random.random() < 0.65 else False)
-...     img.append([])
-...
->>> img.pop()
-[]
+... 
 >>> img
 (14 x 8 2-dimensional list of True / False values)
 >>> import numpy as np
