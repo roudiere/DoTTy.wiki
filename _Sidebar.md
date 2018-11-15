@@ -1,0 +1,6 @@
+* [Home](https://github.com/roudiere/dotty/wiki)
+* [Getting started](https://github.com/roudiere/dotty/wiki/Getting-started)
+* [How it works](https://github.com/roudiere/dotty/wiki/How-it-works)
+   * [helpers.py](https://github.com/roudiere/dotty/wiki/helpers.py)
+* [How to use](https://github.com/roudiere/dotty/wiki/How-to-use)
+* [Screenshots](https://github.com/roudiere/dotty/wiki/Screenshots)
