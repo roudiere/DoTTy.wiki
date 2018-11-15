@@ -1,1 +1,116 @@
-todo
+# Classes
+```python
+class DotBlock:
+    # converts boolean 2-dimensional lists to a list of Unicode characters, 
+    # all between [U2800, U28ff].
+    #
+    # The values are organized as follows:
+    #           ... 1 2 ...
+    #           ... 3 4 ...
+    #           ... 5 6 ...
+    #           ... 7 8 ...
+```
+# Functions
+```python
+def __init__(self, x, y, img, res_mode=2):
+    # loads .json Unicode dictionary
+    # sets length, width, and image
+    # as well as resolution size and statistics list
+
+    # example:
+    >>> from dots import DotBlock
+    >>> import numpy as np
+    >>> img = [[True, True, True, False], [True, False, True, False],\
+    ... [False, False, True, False], [True, False, False, True]]
+    >>> db = DotBlock(4, 4, np.asarray(img))
+    >>> db
+    <dots.DotBlock object at 0x103455d68>
+    >>>
+```
+
+```python
+def convert_chunk(self, chunks, debug):
+    # converts chunks to Unicode Braille symbols
+    # runs in O(n)
+
+    # example (continued from __init__())
+    >>> chunks = []
+    >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
+    [*] Creating chunks... [##########] 100% 0.1841s
+    0.184088
+    >>> db.convert_chunk(chunks[0])
+    '⢴'
+    >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)
+    [*] Initializing...    [##########] 100% 0.1918s
+    0.191785
+    >>> db.convert_chunk(chunks[0])
+    '⢴⢴'
+```
+
+```python
+def generate_chunks(self, chunks, longest_message, debug, clock=-1):
+    # creates size.Y // 4 chunks for semi-parallelized re-grouping
+    # later in initialize_chunks()
+    # runs in O(n)
+
+    # see convert_chunk() for usage, __init__() for DotBlock instantiation
+```
+
+```python
+def initialize_chunks(self, chunks, longest_message, debug, clock=-1):
+    # creates the rest of the chunks, filling in each column 
+    # runs in O(n^2)
+
+    # see convert_chunk() for usage
+```
+
+```python
+def decode(self, chunks, longest_message, debug, clock=-1):
+    # convert chunks to Unicode Braille symbols
+    # runs in O(n^2): n chunks * convert_chunk
+
+    # see example run for usage
+    
+```
+
+### Example run
+```python
+    >>> import random
+    >>> x = random.randint(4, 20)
+    >>> y = random.randint(4, 10)
+    >>> x = x - (x % 2) # fit chunk width requirement
+    >>> y = y - (y % 4) # fit chunk length requirement
+    >>> x
+    14
+    >>> y
+    8
+    >>> img = [[]]
+    >>> for _ in range(y):
+    ...     for _ in range(x):
+    ...             img[_].append(True if random.random() < 0.65 else False)
+    ...     img.append([])
+    ...
+    >>> img.pop()
+    []
+    >>> img
+    (14 x 8 2-dimensional list of True / False values)
+    >>> import numpy as np
+    >>> img = np.asarray(img)
+    >>> from dots import DotBlock
+    >>> db = DotBlock(x, y, img, 1)
+    >>> chunks = []
+    >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
+    [*] Creating chunks... [##########] 100% 0.1927s
+    0.192686
+    >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)
+    [*] Initializing...    [##########] 100% 0.1967s
+    0.196706
+    >>> outfile, td = db.decode(chunks, "[*] Longest message...", False, 0.0)
+    [*] Decoding...        [##########] 100% 0.2013s
+    >>> for line in outfile:
+    ...     print(line)
+    ...
+    ⠳⠳⢈⢒⢄⡢⠔⡈
+    ⠔⠔⢰⠘⡀⡄⢀⢑
+    >>>
+```
