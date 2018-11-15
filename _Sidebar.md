@@ -2,7 +2,7 @@
 * [Getting started](https://github.com/roudiere/dotty/wiki/Getting-started)
 * [How it works](https://github.com/roudiere/dotty/wiki/How-it-works)
    * [`helpers.py`](https://github.com/roudiere/dotty/wiki/helpers.py)
-   * [`dotty.py`](https://github.com/roudiere/dotty/wiki/dotty.py)
+   * [`dotty.py`](https://github.com/roudiere/dotty/blob/master/libs/dotty.py)
    * [`picHandler.py`](https://github.com/roudiere/dotty/wiki/picHandler.py)
    * [`dots.py`](https://github.com/roudiere/dotty/wiki/dots.py)
 * [How to use](https://github.com/roudiere/dotty/wiki/How-to-use)
