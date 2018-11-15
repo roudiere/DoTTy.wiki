@@ -7,3 +7,4 @@
    * [`dots.py`](https://github.com/roudiere/dotty/wiki/dots.py)
 * [How to use](https://github.com/roudiere/dotty/wiki/How-to-use)
 * [Screenshots](https://github.com/roudiere/dotty/wiki/Screenshots)
+* [Updates](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md)
