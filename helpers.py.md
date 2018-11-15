@@ -1,6 +1,7 @@
 helpers.py
 ==========
 
+# Functions
 ```python
 def die(message): 
     # print status and exit
