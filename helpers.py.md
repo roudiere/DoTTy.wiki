@@ -4,27 +4,50 @@ helpers.py
 ```python
 def die(message): 
     # print status and exit
+
+    # example:
+    if n > 255:
+        die("Overflow")
 ```
 
 ```python
-def print_stats(message):
+def print_stats(stats_list):
     # print statistics about image
-```
 
+    # example:
+    >>> print_stats([320, 725, 1240, 1569, 3071, 12052, 15495, 3642, 205])    
+    [*] Statistics:
+    [*] 0 white pixels: 0.0084
+    [*] 1 white pixels: 0.0189
+    [*] 2 white pixels: 0.0324
+    [*] 3 white pixels: 0.0409 
+    [*] 4 white pixels: 0.0801
+    [*] 5 white pixels: 0.3145
+    [*] 6 white pixels: 0.4044
+    [*] 7 white pixels: 0.095
+    [*] 8 white pixels: 0.0053
+    >>>
+```
+Credit to   [https://stackoverflow.com/users/2254146/brian-khuu](https://stackoverflow.com/questions/3160699/python-progress-bar) for the method used below
 ```python
 def update_progress(progress, message, bar_length=10):
     # updates progress on action
     # uses sys.stdout
+
+    # example:
+    >>> update_progress(0.75, "[*] Sleeping...")
+    [*] Sleeping...        [########--] 75.0% 0
+    >>>
 ```
 
 ```python
 def show_current_progress(current_progress, message, debug):
-    # updates progress on action
-    # uses sys.stdout
+    # helper function for update_progress
 ```
 
 ```python
 def out_success(message, longest_message, clock, td):
     # print operation time on success
     # operation time = td - clock
+    # uses sys.stdout
 ```
