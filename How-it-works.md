@@ -1,12 +1,12 @@
 Process
 =======
 The process is split into four sections:
-  * `helpers.py`
+  * [`helpers.py`](https://github.com/roudiere/dotty/wiki/helpers.py)
      * helper functions that are less relevant to the overall functionality of the program
-  * `dotty.py`
+  * [`dotty.py`](https://github.com/roudiere/dotty/wiki/dotty.py)
      * handle user input
      * run correct instance of `ImageConv` based on user input
-  * `picHandler.py`
+  * [`picHandler.py`](https://github.com/roudiere/dotty/wiki/picHandler.py)
      * create `np.array` holding bi-leveled values from image
         > The default method of converting a greyscale (“L”) or “RGB” image into a bilevel (mode “1”) image uses Floyd-Steinberg dither to approximate the original image luminosity levels.
      
