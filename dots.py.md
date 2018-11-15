@@ -82,7 +82,7 @@ def convert(self, filename, debug=False, slow_mode=False):
     # see example run for usage
 ```
 
-### Example run
+### Example run (create a random tiny image)
 ```python
 >>> import random
 >>> x = random.randint(4, 20)
