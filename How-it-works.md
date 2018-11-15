@@ -3,7 +3,7 @@ Process
 The process is split into four sections:
   * [`helpers.py`](https://github.com/roudiere/dotty/wiki/helpers.py)
      * helper functions that are less relevant to the overall functionality of the program
-  * [`dotty.py`](https://github.com/roudiere/dotty/wiki/dotty.py)
+  * [`dotty.py`](https://github.com/roudiere/dotty/blob/master/libs/dotty.py)
      * handle user input
      * run correct instance of `ImageConv` based on user input
   * [`picHandler.py`](https://github.com/roudiere/dotty/wiki/picHandler.py)
