@@ -3,7 +3,8 @@ picHandler.py
 # Classes
 ```python
 class ImageConv:
-    # converts image to bilevel image, then stores the data as a numpy array for manipulation
+    # converts image to bilevel image
+    # then stores the data as a numpy array for manipulation
 ```
 
 # Functions
