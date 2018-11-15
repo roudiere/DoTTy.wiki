@@ -75,6 +75,13 @@ def decode(self, chunks, longest_message, debug, clock=-1):
 ```   
 
 ```python
+def write_to_file(self, filename, chunk_length, outfile, longest_message, debug, clock=-1):
+    # write rows to file
+    # runs in O(n)
+    # outfile: list of Unicode Braille strings
+```
+
+```python
 def convert(self, filename, debug=False, slow_mode=False):
     # runs generate_chunks(), initialize_chunks(), decode(), and write_to_file(filename)
     # in sequence
