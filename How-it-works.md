@@ -14,7 +14,7 @@ The process is split into four sections:
         * use `size.X, size.Y` given by user to resize image to be of size `m / 2, n / 4`
      * create a `DotBlock` object to handle the conversion to strings of Unicode
         * run `DotBlock.convert()`
-  * `dots.py`
+  * [`dots.py`](https://github.com/roudiere/dotty/wiki/dots.py)
      * handle conversion of `boolean` 2-dimensional array to a series of Unicode strings
      * This operation is split into four operations:
         1. Generate `size.Y / 4` chunks: `O(n)`
