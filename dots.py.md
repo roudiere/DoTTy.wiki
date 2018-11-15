@@ -75,42 +75,42 @@ def decode(self, chunks, longest_message, debug, clock=-1):
 
 ### Example run
 ```python
-    >>> import random
-    >>> x = random.randint(4, 20)
-    >>> y = random.randint(4, 10)
-    >>> x = x - (x % 2) # fit chunk width requirement
-    >>> y = y - (y % 4) # fit chunk length requirement
-    >>> x
-    14
-    >>> y
-    8
-    >>> img = [[]]
-    >>> for _ in range(y):
-    ...     for _ in range(x):
-    ...             img[_].append(True if random.random() < 0.65 else False)
-    ...     img.append([])
-    ...
-    >>> img.pop()
-    []
-    >>> img
-    (14 x 8 2-dimensional list of True / False values)
-    >>> import numpy as np
-    >>> img = np.asarray(img)
-    >>> from dots import DotBlock
-    >>> db = DotBlock(x, y, img, 1)
-    >>> chunks = []
-    >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
-    [*] Creating chunks... [##########] 100% 0.1927s
-    0.192686
-    >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)
-    [*] Initializing...    [##########] 100% 0.1967s
-    0.196706
-    >>> outfile, td = db.decode(chunks, "[*] Longest message...", False, 0.0)
-    [*] Decoding...        [##########] 100% 0.2013s
-    >>> for line in outfile:
-    ...     print(line)
-    ...
-    ⠳⠳⢈⢒⢄⡢⠔⡈
-    ⠔⠔⢰⠘⡀⡄⢀⢑
-    >>>
+>>> import random
+>>> x = random.randint(4, 20)
+>>> y = random.randint(4, 10)
+>>> x = x - (x % 2) # fit chunk width requirement
+>>> y = y - (y % 4) # fit chunk length requirement
+>>> x
+14
+>>> y
+8
+>>> img = [[]]
+>>> for _ in range(y):
+...     for _ in range(x):
+...             img[_].append(True if random.random() < 0.65 else False)
+...     img.append([])
+...
+>>> img.pop()
+[]
+>>> img
+(14 x 8 2-dimensional list of True / False values)
+>>> import numpy as np
+>>> img = np.asarray(img)
+>>> from dots import DotBlock
+>>> db = DotBlock(x, y, img, 1)
+>>> chunks = [] 
+>>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
+[*] Creating chunks... [##########] 100% 0.1927s
+0.192686
+>>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)    
+[*] Initializing...    [##########] 100% 0.1967s
+0.196706
+>>> outfile, td = db.decode(chunks, "[*] Longest message...", False, 0.0)
+[*] Decoding...        [##########] 100% 0.2013s
+>>> for line in outfile:
+...     print(line)
+...
+⠳⠳⢈⢒⢄⡢⠔⡈
+⠔⠔⢰⠘⡀⡄⢀⢑
+>>>
 ```
