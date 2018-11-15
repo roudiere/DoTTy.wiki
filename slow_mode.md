@@ -2,7 +2,7 @@
 
 When `slow mode` is enabled, the program runs the original functioning algorithm I first wrote (modified a bit for speed purposes out of necessity). It's obviously quite inefficient (was *much* worse), but it rarely produced poor results. I'm not saying that it always created *great* reconstructions, but rather that it was quite reliable.
 
-[Blurb about slow mode and the subsequent update](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md#added-2)
+[Blurb about slow mode and the subsequent update](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md#run-times-1)
 
 I've decided to leave it for now as I feel it's a bit more reliable at higher resolutions than the current version (just speaking from anecdotal evidence).
 
