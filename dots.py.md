@@ -72,7 +72,14 @@ def decode(self, chunks, longest_message, debug, clock=-1):
     # runs in O(n^2): n chunks * convert_chunk
 
     # see example run for usage
-    
+```   
+
+```python
+def convert(self, filename, debug=False, slow_mode=False):
+    # runs generate_chunks(), initialize_chunks(), decode(), and write_to_file(filename)
+    # in sequence
+
+    # see example run for usage
 ```
 
 ### Example run
@@ -87,9 +94,9 @@ def decode(self, chunks, longest_message, debug, clock=-1):
 >>> y
 8
 >>> img = [[]]
->>> for _ in range(y):
+>>> for t in range(y):
 ...     for _ in range(x):
-...             img[_].append(True if random.random() < 0.65 else False)
+...             img[t].append(True if random.random() < 0.65 else False)
 ...     img.append([])
 ...
 >>> img.pop()
@@ -102,17 +109,29 @@ def decode(self, chunks, longest_message, debug, clock=-1):
 >>> db = DotBlock(x, y, img, 1)
 >>> chunks = [] 
 >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
-[*] Creating chunks... [##########] 100% 0.1927s
-0.192686
+[*] Creating chunks... [##########] 100% 0.0s
+0.171955
 >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)    
-[*] Initializing...    [##########] 100% 0.1967s
-0.196706
+[*] Initializing...    [##########] 100% 0.0003s
+0.17343
 >>> outfile, td = db.decode(chunks, "[*] Longest message...", False, 0.0)
-[*] Decoding...        [##########] 100% 0.2013s
+[*] Decoding...        [##########] 100% 0.1747s
 >>> for line in outfile:
 ...     print(line)
 ...
-⠳⠳⢈⢒⢄⡢⠔⡈
-⠔⠔⢰⠘⡀⡄⢀⢑
+⣱⣱⠛⣟⠧⣯⢷⠘
+⢤⢤⡷⣯⡓⡷⡮⣃
+>>> db = DotBlock(x, y, img, 1)
+>>> db.convert("random.txt")
+[*] Resolution: [1:1]
+================================================
+[*] Writing to ../out/random.txt...
+================================================
+[*] Creating chunks... [##########] 100% 0.0s
+[*] Initializing...    [##########] 100% 0.0002s
+[*] Decoding...        [##########] 100% 0.0002s
+[*] Writing to file... [##########] 100% 0.0004s
+================================================
+[+] Output sent to ../out/random.txt.
 >>>
 ```
