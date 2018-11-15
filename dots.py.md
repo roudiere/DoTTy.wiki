@@ -89,7 +89,7 @@ def convert(self, filename, debug=False, slow_mode=False):
     # see example run for usage
 ```
 
-### Example run (create a random tiny image)
+### Example run (generate a random tiny image)
 ```python
 >>> import random
 >>> x = random.randint(4, 20)
@@ -100,13 +100,9 @@ def convert(self, filename, debug=False, slow_mode=False):
 14
 >>> y
 8
->>> img = [[True if random.random() < 0.65 else False] for _ in range(y)]
->>> for t in range(y):
-...     for _ in range(x - 1):
-...             img[t].append(True if random.random() < 0.65 else False)
-... 
+>>> img = [[random.random() < 0.45 for _ in range(x)] for _ in range(y)]
 >>> img
-(14 x 8 2-dimensional list of True / False values)
+(8 x 14 2-dimensional list of True / False values)
 >>> import numpy as np
 >>> img = np.asarray(img)
 >>> from dots import DotBlock
