@@ -1,6 +1,6 @@
 # What does `Slow mode` do?
 
-`Slow mode` re-groups the picture for chunking `1` chunk at a time.
+`Slow mode` re-groups the picture for decoding `1` chunk at a time.
 
 When `slow mode` is enabled, the program runs the original functioning algorithm (modified a bit for speed purposes out of necessity). It's less efficient than the algorithm currently used, but it rarely produced poor results. Not saying that it always created *great* reconstructions, but rather that it was quite reliable.
 
