@@ -5,7 +5,7 @@
    * [`dotty.py`](https://github.com/roudiere/dotty/wiki/dotty.py)
    * [`picHandler.py`](https://github.com/roudiere/dotty/wiki/picHandler.py)
    * [`dots.py`](https://github.com/roudiere/dotty/wiki/dots.py)
-   * [`slow mode?`](https://github.com/roudiere/dotty/wiki/slow_mode)
+   * [`slow mode?`](https://github.com/roudiere/dotty/wiki/Slow-mode)
 * [How to use](https://github.com/roudiere/dotty/wiki/How-to-use)
 * [Screenshots](https://github.com/roudiere/dotty/wiki/Screenshots)
 * [Updates](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md)
