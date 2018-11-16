@@ -33,9 +33,9 @@ def print_stats(stats_list):
 [*] 8 white pixels: 0.0053
 >>>
 ```
-Credit to   [https://stackoverflow.com/users/2254146/brian-khuu](https://stackoverflow.com/questions/3160699/python-progress-bar) for the method used below
+Credit to   [https://stackoverflow.com/users/2254146/brian-khuu](https://stackoverflow.com/questions/3160699/python-progress-bar) for the original code this function was built on
 ```python
-def update_progress(progress, message, bar_length=10):
+def update_progress(progress, message, longest_message, bar_length=10):
     # updates progress on action
     # uses sys.stdout
 
@@ -46,8 +46,8 @@ def update_progress(progress, message, bar_length=10):
 ```
 
 ```python
-def show_current_progress(current_progress, message, debug):
-    # helper function for update_progress
+def show_current_progress(current_progress, message, longest_message="[*] Longest message...", debug=False):
+    # helper function for running update_progress on conditions
 ```
 
 ```python
