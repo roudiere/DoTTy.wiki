@@ -15,11 +15,11 @@ The process is split into four sections:
      * create a `DotBlock` object to handle the conversion to strings of Unicode
         * run `DotBlock.convert()`
   * [`dots.py`](https://github.com/roudiere/dotty/wiki/dots.py)
-     * handle conversion of `boolean` 2-dimensional array of size `m / 2, n / 4` to a series of Unicode strings
+     * handle conversion of `boolean` 2-dimensional array of size `(2m, 4n)` to a series of Unicode strings
      * This operation is split into four sub-operations:
         1. Generate `size.Y / 4` chunks: `O(n)`
         1. Initialize the chunks: `O(n^2)`
-           * move towards `size.X`, adding chunks to the ends of the original chunks in the container
+           * traverse the image from left to right, adding chunks to the ends of the original chunks in the container
            * `chunks * (size.X // RESOLUTION_FACTOR)`: `O(n) * O(n) = O(n^2)`
         1. Decode the chunks, row by row: `O(n^2)`
            * lookup involves building a key in constant time and then searching: 
