@@ -21,6 +21,9 @@ def __init__(self, pic, filename="output.txt", size=(240, 240),
 ```python
 >>> from pichandler import ImageConv
 >>> ic = ImageConv("../img/user_images/kingfisher.jpg", filename="kf", leave_size=True, invert=False, res_mode=1)
+================================================
+Dotty, for pixels to Unicode .txt (v0.2.1)
+================================================
 [*] Size: 960x636
 [*] Rows: 240, Cols: 159
 [*] Resolution: [1:1]
