@@ -1,4 +1,4 @@
-# What does `Slow mode` do?
+# What does `slow mode` do?
 
 `Slow mode` re-groups the picture for decoding `1` chunk at a time.
 
