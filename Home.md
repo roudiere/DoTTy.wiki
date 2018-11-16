@@ -2,7 +2,7 @@ Dotty
 =====
 ### **Looking to draw pictures through text symbols?**
 
-### **Currently feeling in a *Georges Seurat* type of mood?**
+### **Currently in a *Georges Seurat* type of mood?**
 
 [[https://github.com/roudiere/dotty/blob/master/img/ss/dotty_ss.png|alt=Screenshot]]
 
