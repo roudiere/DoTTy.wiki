@@ -8,7 +8,7 @@ def die(message):
 
 # example:
 >>> n = 64
->>> if n > 0xd3d == 0:
+>>> if n & 0xd3d == 0:
 ...     die("Killing process")
 ...
 >>> Killing process
