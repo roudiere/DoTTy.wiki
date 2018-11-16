@@ -2,7 +2,7 @@
 
 `Slow mode` re-groups the picture for chunking `1` chunk at a time.
 
-When `slow mode` is enabled, the program runs the original functioning algorithm I first wrote (modified a bit for speed purposes out of necessity). It's obviously quite inefficient (was *much* worse), but it rarely produced poor results. I'm not saying that it always created *great* reconstructions, but rather that it was quite reliable.
+When `slow mode` is enabled, the program runs the original functioning algorithm (modified a bit for speed purposes out of necessity). It's obviously quite inefficient (was *much* worse), but it rarely produced poor results. Not saying that it always created *great* reconstructions, but rather that it was quite reliable.
 
 [Blurb about slow mode and the subsequent update](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md#run-times-1)
 
