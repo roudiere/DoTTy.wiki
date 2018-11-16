@@ -69,7 +69,7 @@ def initialize_chunks(self, chunks, longest_message, debug, clock=-1):
 ```python
 def decode(self, chunks, longest_message, debug, clock=-1):
     # convert chunks to Unicode Braille symbols
-    # runs in O(n^2): n chunks * convert_chunk
+    # runs in O(n^2): n rows of chunks * convert_chunk
 
     # see example run for usage
 ```   
