@@ -6,7 +6,7 @@ Dotty
 
 [[https://github.com/roudiere/dotty/blob/master/img/ss/dotty_ss.png|alt=Screenshot]]
 
-#### Dotty might be an interesting resource for you.
+#### Check out *Dotty* -- a text art generator.
 
 What does it do?
 ================
