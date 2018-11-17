@@ -122,7 +122,7 @@ Couldn't I just count to **8**, adding a number to a string if its corresponding
 
 Thus, a new solution was born.
 
-Keys could now be generated in constant time with no effort thanks to the way the dictionary was built, and the time it took DoTTy to run decreased significantly.
+Keys could now be generated in constant time with no effort thanks to the way the dictionary was built and the nature of the problem, and the time it took DoTTy to run decreased significantly.
 
 List comprehension
 ------------------
