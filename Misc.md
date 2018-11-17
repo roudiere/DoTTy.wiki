@@ -79,6 +79,13 @@ The processes aren't equal in time complexity -- it was a bit more difficult to 
 
 However, that may further show that horizontal iteration > vertical iteration.
 
+#### Optimization
+I recently realized that decoding and iterating could (and most likely should) be done simultaneously, as decoding by itself is an `O(1)` operation. This would save time as less `O(n^2)` code then has to run.
+
+The optimization changed the process from `2 * O(n^2 + n)` to `O(n^2 + 3n)`, so not a significant change but because Dotty doesn't work with extreme resolutions the improvement is noticeable.
+
+![Slight optimization](https://github.com/roudiere/dotty/blob/master/img/ss/optimization_1.png)
+
 List comprehension
 ------------------
 When trying to optimize the chunking process, I experimented with list comprehensions as a means of speeding up the operation.
