@@ -89,48 +89,53 @@ def convert(self, filename, debug=False, slow_mode=False):
     # see example run for usage
 ```
 
-### Example run (generate a random tiny image)
+### Example run (generate a random small image)
 ```python
 >>> import random
->>> x = random.randint(4, 20)
->>> y = random.randint(4, 10)
+>>> x = random.randint(4, 60)
+>>> y = random.randint(4, 60)
 >>> x = x - (x % 2) # fit chunk width requirement
 >>> y = y - (y % 4) # fit chunk length requirement
 >>> x
-14
+40
 >>> y
-8
->>> img = [[random.random() < 0.45 for _ in range(x)] for _ in range(y)]
->>> img
-(8 x 14 2-dimensional list of True / False values)
+32
 >>> import numpy as np
->>> img = np.asarray(img)
+>>> img = np.asarray([[random.random() < 0.45 for _ in range(x)] for _ in range(y)])
+>>> img
+(32 x 40 2-dimensional list of True / False values)
 >>> from dots import DotBlock
->>> db = DotBlock(x, y, img, 1)
+>>> db = DotBlock(x, y, img)
 >>> chunks = [] 
 >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
-[*] Creating chunks... [##########] 100% 0.0s
-0.171955
+[*] Creating chunks... [##########] 100% 0.0001s
+0.274494
 >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)    
-[*] Initializing...    [##########] 100% 0.0003s
-0.17343
->>> outfile, td = db.decode(chunks, "[*] Longest message...", False, 0.0)
-[*] Decoding...        [##########] 100% 0.1747s
->>> for line in outfile:
+[*] Initializing...    [##########] 100% 0.0009s
+0.277736
+>>> out, clock = db.reassemble(chunks, "[*] Longest message...", False, 0.0)
+[*] Reassembling...    [##########] 100% 0.0001s    
+>>> for line in out:
 ...     print(line)
-...
-⣱⣱⠛⣟⠧⣯⢷⠘
-⢤⢤⡷⣯⡓⡷⡮⣃
->>> db = DotBlock(x, y, img, 1)
+... 
+⢝⢝⡤⡯⣮⣈⣚⢐⢲⠌⠺
+⡝⡝⠢⢧⢨⡢⡯⡻⡄⢔⣿
+  ⣁⣌⢶⡮⣛⢚⣇⢴⢲
+⢻⢻⡤⡌⠇⠏⢞⢨⡮⠃⣲
+⣩⣩⡚⣸⣯⢞⣜⣹⢊⣖⡂
+⣤⣤⢱⠵⡁⢶⢡⢷⢫⣾⠊
+⢱⢱⡙⢀⡩⢠⣮⡽⣯⢸⠶
+⠤⠤⣪⠺⢥⣬⣥⠆⢀⣭⠇
+>>> db = DotBlock(x, y, img)
 >>> db.convert("random.txt")
-[*] Resolution: [1:1]
+[*] Resolution: [1:2]
 ================================================
 [*] Writing to ../out/random.txt...
 ================================================
-[*] Creating chunks... [##########] 100% 0.0s
-[*] Initializing...    [##########] 100% 0.0002s
-[*] Decoding...        [##########] 100% 0.0002s
-[*] Writing to file... [##########] 100% 0.0004s
+[*] Creating chunks... [##########] 100% 0.0001s    
+[*] Initializing...    [##########] 100% 0.0008s    
+[*] Reassembling...    [##########] 100% 0.0001s    
+[*] Writing to file... [##########] 100% 0.0005s    
 ================================================
 [+] Output sent to ../out/random.txt.
 >>>
