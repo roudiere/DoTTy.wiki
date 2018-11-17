@@ -4,7 +4,7 @@ DoTTy
 
 ### **Currently in a *Georges Seurat* type of mood?**
 
-[[https://github.com/roudiere/DoTTy/blob/master/img/ss/DoTTy_ss.png|alt=Screenshot]]
+[[https://github.com/roudiere/DoTTy/blob/master/img/ss/dotty_ss.png|alt=Screenshot]]
 
 #### Check out *DoTTy* -- a text art generator.
 
