@@ -1,20 +1,20 @@
 Miscellaneous
 =============
-Merge Algorithm
----------------
+Chunking process
+----------------
+### Merge chunking
 I wrote a merge algorithm in hopes that I could speed up the chunking process, figuring that if the rows were split in a binary manner the `O(n)` operations could run at `O(n)` + `O(n log n)`, the depth to descend.
 
-However, one must always be careful with recursion: it's not always an improvement.
+However, one must always be careful with recursion: it's not always an improvement. The framework has to be appropriate and the implementation has to be clean.
 
 #### Algorithm
 The algorithm works as follows:
 ```python
-def merge_decode():
+def merge_chunk():
     # Check size of array: O(1)
     # If array is smaller than the size of a chunk, width-wise: # kill program (initialization issues)
         # If array is the size of a chunk, width-wise:
             # Index chunks in row: O(n)
-            # Decode chunks: O(n)
             # Return text
         # Else:
             # Split array into left and right: O(1)
@@ -26,19 +26,19 @@ def merge_decode():
 #### Analysis
 However, after running, it was discovered to be slower than `slow mode`. So I reconsidered the reasoning:
   
-   * Assume `merge_decode` runs without fail.
-   * If `merge_decode` is only ran once:
+   * Assume `merge_chunk` runs without fail.
+   * If `merge_chunk` is only ran once:
       * comparison: one `O(1)` operation
-      * indexing and decoding: `O(n) + O(n) = O(2n)`
-      * total: `O(1) + O(2n) = O(2n + 1) = O(n)`
+      * indexing: `O(n)`
+      * total: `O(1) + O(n) = O(n + 1) = O(n)`
    * Else:
-      * `merge_decode` will continue to split
+      * `merge_chunk` will continue to split
       * consider what happens as the depth `d` increases (`d = 0`: the first comparisons):
          * at the final layer, `d = t`:
             * there are around `2^d - 1 O(1)` operations performed (excluding splits)
                * this can be expressed as `O(2^d - 1) = O(2^d)`
-            * there are `2^(d - 1) O(2n)` operations performed
-               * this can be expressed as `(1/2)*2^d O(2n) = O(2^dn)`
+            * there are `2^(d - 1) O(n)` operations performed
+               * this can be expressed as `(1/2)*2^d O(n) = O(2^dn)`
          * so the total is `O(2^dn) + O(2^d) = O(2^d(n + 1)) = O(2^dn)`
 
 So the algorithm is... not quite linear.
@@ -59,8 +59,6 @@ Below are results of testing iterative (current) implementation versus merge imp
 
 ![Iterative vs merge](https://github.com/roudiere/dotty/blob/master/img/ss/running_times.png)
 
-Chunking process
-----------------
 Horizontal versus vertical iteration
 -------------------------------------
 When iterating through a 2-dimensional array, it is often better to iterate horizontally rather than vertically ([related text](http://lbrandy.com/blog/2009/03/more-cache-craziness/)).
