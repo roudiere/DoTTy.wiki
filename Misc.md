@@ -57,7 +57,7 @@ As the results show, the implementation of recursion does not improve the code.
 #### Testing
 Below are results of testing iterative (current) implementation versus merge implementation:
 
-![Iterative vs merge](https://github.com/roudiere/dotty/blob/master/img/ss/running_times.png)
+![Iterative vs merge](https://github.com/roudiere/DoTTy/blob/master/img/ss/running_times.png)
 
 Horizontal versus vertical iteration
 -------------------------------------
@@ -65,26 +65,26 @@ When iterating through a 2-dimensional array, it is often better to iterate hori
 
 The current implementation uses horizontal iteration, with a quick pre-initialization beforehand:
 
-![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/dotty/blob/master/img/ss/horiz_iteration.png)
+![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iteration.png)
 
 Never really considering trying to implement vertical iteration, I decided to test both.
 
 Here are the results on randomly generated 2D boolean arrays:
 
-![Results](https://github.com/roudiere/dotty/blob/master/img/ss/vert_vs_horiz.png)
+![Results](https://github.com/roudiere/DoTTy/blob/master/img/ss/vert_vs_horiz.png)
 
 where new is vertical iteration chunking and original is horizontal iteration chunking.
 
-The processes aren't equal in time complexity -- it was a bit more difficult to write a concise algorithm for Dotty's chunking process, whereas the horizontal iteration algorithm was very intuitive.
+The processes aren't equal in time complexity -- it was a bit more difficult to write a concise algorithm for DoTTy's chunking process, whereas the horizontal iteration algorithm was very intuitive.
 
 However, that may further show that horizontal iteration > vertical iteration.
 
 #### Optimization
-I recently realized that decoding and iterating could (and most likely should) be done simultaneously, as decoding by itself is an `O(1)` operation. This would save time as less `O(n^2)` code then has to run.
+I recently realized that decoding and iterating could (and most likely should) be done simultaneously, as decoding by itself is an `O(1)` operation. This would save time in the long run as less `O(n^2)` code then has to run.
 
-The optimization changed the process from `2 * O(n^2 + n)` to `O(n^2 + 3n)`, so not a significant change but because Dotty doesn't work with extreme resolutions the improvement is noticeable.
+The optimization changed the process from `2 * O(n^2 + n)` to `O(n^2 + 3n)`, so not a significant change but because DoTTy doesn't work with extreme resolutions the improvement is noticeable.
 
-![Slight optimization](https://github.com/roudiere/dotty/blob/master/img/ss/optimization_1.png)
+![Slight optimization](https://github.com/roudiere/DoTTy/blob/master/img/ss/optimization_1.png)
 
 #### Decoding
 When I first started this project, I had a clear plan in mind:
@@ -92,16 +92,37 @@ When I first started this project, I had a clear plan in mind:
    * convert `image` to `black & white`
    * change `pixels` to Unicode character by looking at the photo in groups of `8`: 4 rows, 2 columns [(example)](https://www.compart.com/en/unicode/U+284B)
 
-The first implementation, while straightforward, was not efficient. Most importantly I wasn't taking advantage of my main resource efficiently, and it was severely [hurting Dotty's performance](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md#run-times-1).
+The first implementation, while straightforward, was not efficient. Most importantly I wasn't taking advantage of my main resource efficiently, and it was severely [hurting DoTTy's performance](https://github.com/roudiere/DoTTy/blob/master/CHANGELOG.md#run-times-1).
 
-The most intensive part of Dotty was decoding; for `1920x1080` resolution images, Dotty took minutes to run.
+The most intensive part of DoTTy was decoding; for `1920x1080` resolution images, DoTTy took minutes to run.
 
-The reason for this was that the dictionary wasn't being used well. The dictionary looks as follows:
+The reason for this was that the dictionary wasn't being used well. The dictionary is organized as follows:
 ```python
-"key": [bool[], "str"]
+self.u_braille = {
+    "key": [bool[], "str"],
+    ...
+}
 ```
-where `bool[]` is the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page, `"key"` is which locations are `on` or `True`, and `"str"` is the Unicode character which is identical to the group.
+where: 
+   * `bool[]` is the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page 
+   * `"key"` is which locations are `on` or `True`, and 
+   * `"str"` is the Unicode character which is identical to the group.
 
+DoTTy originally used a linear search *and* `np.array_equal()` (which may or may not short circuit) to find the right character. As one can imagine, pairing this with iterating through the image one chunk at a time led to *terrible* performance.
+
+The first optimization was to compare the length of the key with the number of `True` values in a chunk. This `O(1)` comparison would short-circuit the `np.array_equal()` comparison, speeding up the process. It definitely [helped](https://github.com/roudiere/DoTTy/blob/master/CHANGELOG.md#dotspydotblockconvert_chunk-1), but I still wasn't using my main data structure to its fullest.
+
+Dictionaries are most useful for searching; it's why I decided to implement one in the first place and went through the trouble of writing all of the keys.
+
+Although... that actually wasn't necessary.
+
+Couldn't I just count to **8**, adding a number to a string if its corresponding location is `on`?
+
+![Decoder](https://github.com/roudiere/DoTTy/blob/master/img/ss/gen_key.png)
+
+Thus, a new solution was born.
+
+Keys could now be generated in constant time with no effort thanks to the way the dictionary was built, and the time it took DoTTy to run decreased significantly.
 
 List comprehension
 ------------------
@@ -109,7 +130,7 @@ When trying to optimize the chunking process, I experimented with list comprehen
 
 The algorithm was already at point where doing this would not benefit run time, but I had to learn that for myself.
 
-Here is a list comprehension for chunking image values for parsing in the way that Dotty does:
+Here is a list comprehension for chunking image values for parsing in the way that DoTTy does:
 
 ```python
 >>> import numpy as np
