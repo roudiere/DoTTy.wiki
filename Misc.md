@@ -54,6 +54,8 @@ Chunking process
 ----------------
 When trying to optimize the chunking process, I experimented with list comprehensions as a means of speeding up the operation.
 
+The algorithm was already at point where doing this would not benefit run time, but I had to learn that for myself.
+
 Here is a list comprehension for chunking image values for parsing in the way that Dotty does:
 
 ```python
