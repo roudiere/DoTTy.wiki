@@ -1,5 +1,50 @@
 Miscellaneous
 =============
+Merge Algorithm
+---------------
+I wrote a merge algorithm in hopes that I could speed up the chunking process, figuring that if the rows were split in a binary manner the `O(n)` operations could run at `O(n)` + `O(n log n)`, the depth to descend.
+
+However, one must always be careful with recursion: it's not always an improvement.
+
+The algorithm works as follows:
+```python
+def merge_decode():
+    # Check size of array: O(1)
+    # If array is smaller than the size of a chunk, width-wise: # kill program (initialization issues)
+        # If array is the size of a chunk, width-wise:
+            # Index chunks in row: O(n)
+            # Decode chunks: O(n)
+            # Return text
+        # Else:
+            # Split array into left and right: O(1)
+            # Run merge_decode(left)
+            # Run merge_decode(right)
+            # Return left + right
+```
+
+However, after running, it was discovered to be slower than `slow mode`. So I reconsidered the reasoning:
+  
+   * Assume `merge_decode` runs without fail.
+   * If `merge_decode` is only ran once:
+      * comparison: one `O(1)` operation
+      * indexing and decoding: `O(n) + O(n) = O(2n)`
+      * total: `O(1) + O(2n) = O(2n + 1) = O(n)`
+   * Else:
+      * `merge_decode` will continue to split
+      * consider what happens as the depth `d` increases (`d = 0`: the first comparisons):
+         * at the final layer, `d = t`:
+            * there are around `2^d - 1 O(1)` operations performed (excluding splits)
+               * this can be expressed as `O(2^d - 1) = O(2^d)`
+            * there are `2^(d - 1) O(2n)` operations performed
+               * this can be expressed as `(1/2)*2^d O(2n) = O(2^dn)`
+         * so the total is `O(2^dn) + O(2^d) = O(2^d(n + 1)) = O(2^dn)`
+
+So the algorithm is.. not quite linear.
+
+As the results show, recursion definitely hurts the algorithm more than it helps.
+
+#### Edit
+Moved the lookup search to run outside of `merge_decode`. It improved run time significantly but is still miles behind the current chunking algorithm.
 
 Chunking process
 ----------------
