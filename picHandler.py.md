@@ -22,7 +22,7 @@ def __init__(self, pic, filename="output.txt", size=(240, 240),
 >>> from pichandler import ImageConv
 >>> ic = ImageConv("../img/user_images/kingfisher.jpg", filename="kf", leave_size=True, invert=False, res_mode=1)
 ================================================
-Dotty, for pixels to Unicode .txt (v0.2.1)
+DoTTy, for pixels to Unicode .txt (v0.2.4)
 ================================================
 [*] Size: 960x636
 [*] Rows: 240, Cols: 159
@@ -30,10 +30,10 @@ Dotty, for pixels to Unicode .txt (v0.2.1)
 ================================================
 [*] Writing to ../out/kf.txt...
 ================================================
-[*] Creating chunks... [##########] 100% 0.0008s
-[*] Initializing...    [##########] 100% 0.2864s
-[*] Decoding...        [##########] 100% 0.2843s
-[*] Writing to file... [##########] 100% 0.0032s
+[*] Creating chunks... [##########] 100% 0.001s
+[*] Initializing...    [##########] 100% 0.508s
+[*] Reassembling...    [##########] 100% 0.0033s
+[*] Writing to file... [##########] 100% 0.0026s
 ================================================
 [+] Output sent to ../out/kf.txt.
 >>>
