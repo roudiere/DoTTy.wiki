@@ -59,10 +59,6 @@ Below are results of testing iterative (current) implementation versus merge imp
 
 ![Iterative vs merge](https://github.com/roudiere/dotty/blob/master/img/ss/running_times.png)
 
-After testing all without printing, it seems that using a list comprehension for decoding speeds up the process somewhat (was used in implementation of `merge_decode`).
-
-More on [list comprehensions](https://github.com/roudiere/dotty/wiki/Misc/#list-comprehension) below.
-
 Chunking process
 ----------------
 Horizontal versus vertical iteration
