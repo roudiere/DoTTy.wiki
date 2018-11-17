@@ -86,6 +86,23 @@ The optimization changed the process from `2 * O(n^2 + n)` to `O(n^2 + 3n)`, so 
 
 ![Slight optimization](https://github.com/roudiere/dotty/blob/master/img/ss/optimization_1.png)
 
+#### Decoding
+When I first started this project, I had a clear plan in mind:
+   * create a `table` I could use for lookup
+   * convert `image` to `black & white`
+   * change `pixels` to Unicode character by looking at the photo in groups of `8`: 4 rows, 2 columns [(example)](https://www.compart.com/en/unicode/U+284B)
+
+The first implementation, while straightforward, was not efficient. Most importantly I wasn't taking advantage of my main resource efficiently, and it was severely [hurting Dotty's performance](https://github.com/roudiere/dotty/blob/master/CHANGELOG.md#run-times-1).
+
+The most intensive part of Dotty was decoding; for `1920x1080` resolution images, Dotty took minutes to run.
+
+The reason for this was that the dictionary wasn't being used well. The dictionary looks as follows:
+```python
+"key": [bool[], "str"]
+```
+where `bool[]` is the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page, `"key"` is which locations are `on` or `True`, and `"str"` is the Unicode character which is identical to the group.
+
+
 List comprehension
 ------------------
 When trying to optimize the chunking process, I experimented with list comprehensions as a means of speeding up the operation.
