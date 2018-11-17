@@ -41,7 +41,11 @@ However, after running, it was discovered to be slower than `slow mode`. So I re
 
 So the algorithm is.. not quite linear.
 
-As the results show, recursion definitely hurts the algorithm more than it helps.
+Note that `d = log_2(x)` (e.g. `n = 1024, d = log_2(1024) = 10`)
+
+This means the algorithm is `O(2^{log_2(n)} * n) = O(n * n) = O(n^2)`.
+
+As the results show, the implementation of recursion does not improve the code.
 
 #### Edit
 Moved the lookup search to run outside of `merge_decode`. It improved run time significantly but is still miles behind the current chunking algorithm.
