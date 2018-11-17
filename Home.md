@@ -8,8 +8,8 @@ Dotty
 
 #### Check out *Dotty* -- a text art generator.
 
-What does it do?
-================
+General
+=======
 
 Dotty takes image files and outputs a text file with the image transformed into a grid of Braille symbols.
 
