@@ -1,7 +1,16 @@
 helpers.py
 ==========
+# Global variables
+```python
+DIVIDER  # for drawing lines
+```
 
 # Functions
+```python
+def next_power_of_2(x):
+    # get the closest (rounded up) power of 2 to x
+```
+
 ```python
 def die(message): 
     # print status and exit
