@@ -67,6 +67,10 @@ The current implementation uses horizontal iteration, with a quick `O(n)` pre-in
 
 ![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iteration.png)
 
+Here is the process, visually: (component in diagram explained [below](https://github.com/roudiere/DoTTy/wiki/Misc#finding-the-right-tool-for-the-job)):
+
+![Horizontal iterative chunking diagram](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iter_chunk.png)
+
 I decided to put horizontal and vertical iteration to the test.
 
 *NOTE: At the time of testing, init/decode were still two separate operations.*
@@ -113,6 +117,8 @@ where:
 DoTTy originally used a linear search *and* `numpy.array_equal(chunk, chunk_rep)` (which may or may not short circuit) to find the right character. As one can imagine, pairing this with iterating through the image one chunk at a time led to *terrible* performance.
 
 The first optimization was to compare the length of a key in `u_braille` with the number of `True` values in a chunk. This `O(1)` comparison would short-circuit the `numpy.array_equal()` comparison, speeding up the process by removing most of the search space. It definitely [helped](https://github.com/roudiere/DoTTy/blob/master/CHANGELOG.md#dotspydotblockconvert_chunk-1), but the primary data structure still wasn't being used to its potential.
+
+#### Finding the right tool for the job
 
 Dictionaries are most useful for searching; it's why I decided to implement one in the first place and went through the trouble of writing all of the keys.
 
