@@ -67,7 +67,7 @@ The current implementation uses horizontal iteration, with a quick `O(n)` pre-in
 
 ![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iteration.png)
 
-Here is the process, visually: (component in diagram explained [below](https://github.com/roudiere/DoTTy/wiki/Misc#finding-the-right-tool-for-the-job)):
+Here is the process used in this project, visually. Not shown are pre-initialization and the generated keys used to return Unicode symbols. (component in diagram explained [below](https://github.com/roudiere/DoTTy/wiki/Misc#finding-the-right-tool-for-the-job))
 
 ![Horizontal iterative chunking diagram](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iter_chunk.png)
 
@@ -112,7 +112,7 @@ self.u_braille = {
 where: 
    * `chunk_rep` is a `bool[]` representing the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page 
    * `"key"` is which locations are `on` or `True`, and 
-   * `"str"` is the Unicode character which is identical to the group.
+   * `"str"` is the Unicode character which matches the group.
 
 DoTTy originally used a linear search *and* `numpy.array_equal(chunk, chunk_rep)` (which may or may not short circuit) to find the right character. As one can imagine, pairing this with iterating through the image one chunk at a time led to *terrible* performance.
 
