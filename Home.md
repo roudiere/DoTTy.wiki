@@ -16,4 +16,6 @@ DoTTy takes image files and outputs a text file with the image transformed into 
 DoTTy scans the image in `4x2` chunks, creating a [`Unicode Braille symbol`](https://www.compart.com/en/unicode/block/U+2800) for each chunk.
 The output is stored in the `out/` directory.
 
+![DoTTy process](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iter_chunk.png)
+
 You can find images of DoTTy's output [here](https://github.com/roudiere/DoTTy/wiki/Screenshots).
