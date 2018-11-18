@@ -19,44 +19,88 @@ def __init__(self, x, y, img, res_mode=2):
     # sets length, width, and image
     # as well as resolution size and statistics list
 
-    # example:
-    >>> from dots import DotBlock
-    >>> import numpy as np
-    >>> img = [[True, True, True, False], [True, False, True, False],\
-    ... [False, False, True, False], [True, False, False, True]]
-    >>> db = DotBlock(4, 4, np.asarray(img))
-    >>> db
-    <dots.DotBlock object at 0x103455d68>
-    >>>
+# example:
+>>> from dots import DotBlock
+>>> import numpy as np
+>>> img = [[True, True, True, False], [True, False, True, False],\
+... [False, False, True, False], [True, False, False, True]]
+>>> db = DotBlock(4, 4, np.asarray(img))
+>>> db
+<dots.DotBlock object at 0x103455d68>
+>>>
+```
+
+## O(1) operations
+```python
+def gen_key(self, chunk):
+    # generates a key
+
+# example:
+>>> chunk = [img[0][0], img[0][1],\
+... img[1][0], img[1][1],\
+... img[2][0], img[2][1],\
+... img[3][0], img[3][1]]
+>>> db.gen_key(chunk)
+'1237'
+>>>
+```
+
+```python
+def lookup(self, key):
+    # returns a Unicode Braille symbol for a given key
+    
+# example:
+>>> db.lookup(db.gen_key(chunk))
+'⢴'
+>>>
+```
+
+## O(n) operations 
+```python
+def reassemble(self, chunks, longest_message, debug, clock=-1):
+   # stitch elements in rows together
+
+# example:
+>>> chunk_1 = chunk
+>>> chunk_2 = [img[0][2], img[0][3],\
+... img[1][2], img[1][3],\
+... img[2][2], img[2][3],\
+... img[3][2], img[3][3]]
+# NOTE: c was already assembled because there are only two elements represented by img
+>>> c = db.reassemble([db.lookup(db.gen_key(_)) for _ in [chunk_1, chunk]], "[*] Longest message...", False, 0.0)
+[*] Reassembling...    [##########] 100% 0.0001s
+>>> c
+(['⢴', '⡸'], 0.2764)
+>>>
 ```
 
 ```python
 def convert_chunk(self, chunks, debug):
     # converts chunks to Unicode Braille symbols
-    # runs in O(n)
-
-    # example (continued from __init__())
-    >>> chunks = []
-    >>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
-    [*] Creating chunks... [##########] 100% 0.1841s
-    0.184088
-    >>> db.convert_chunk(chunks[0])
-    '⢴'
-    >>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)
-    [*] Initializing...    [##########] 100% 0.1918s
-    0.191785
-    >>> db.convert_chunk(chunks[0])
-    '⢴⢴'
+ 
+# example:
+>>> chunks = []
+>>> db.generate_chunks(chunks, "[*] Longest message...", False, 0.0)
+[*] Creating chunks... [##########] 100% 0.1841s
+0.184088
+>>> db.convert_chunk(chunks[0])
+'⢴'
+>>> db.initialize_chunks(chunks, "[*] Longest message...", False, 0.0)
+[*] Initializing...    [##########] 100% 0.1918s
+0.191785
+>>> db.convert_chunk(chunks[0])
+'⢴⢴'
+>>>
 ```
 
 ```python
 def generate_chunks(self, chunks, longest_message, debug, clock=-1):
     # creates size.Y // 4 chunks for semi-parallelized re-grouping
     # later in initialize_chunks()
-    # runs in O(n)
 
     # see convert_chunk() for usage, __init__() for DotBlock instantiation
 ```
+
 
 ```python
 def initialize_chunks(self, chunks, longest_message, debug, clock=-1):
@@ -73,13 +117,6 @@ def decode(self, chunks, longest_message, debug, clock=-1):
 
     # see example run for usage
 ```   
-
-```python
-def write_to_file(self, filename, chunk_length, outfile, longest_message, debug, clock=-1):
-    # write rows to file
-    # runs in O(n)
-    # outfile: list of Unicode Braille strings
-```
 
 ```python
 def convert(self, filename, debug=False, slow_mode=False):
