@@ -1,5 +1,11 @@
 Process
 =======
+Diagram
+-------
+![DoTTy structure diagram](https://github.com/roudiere/DoTTy/blob/master/img/ss/dotty_structure.png)
+
+Explanation
+-----------
 The process is split into four sections:
   * [`helpers.py`](https://github.com/roudiere/dotty/wiki/helpers.py)
      * helper functions that are less relevant to the overall functionality of the program
