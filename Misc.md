@@ -54,10 +54,44 @@ As the results show, the implementation of recursion does not improve the code.
 
    * Also moved the chunking code to a separate function call -- not sure if that would help at all
 
+### Another merge attempt
+I've come to accept that for DoTTy the best method of decoding is most likely iterative in Python. However, after moving generate / lookup to a separate function, part of me had hope that recursion could possibly be viable again. Once I was testing the previous failing merge code, I decided it to give it another shot.
+
+This time, instead of splitting the array in half each time until an array length was 4, then deferring to an `O(n)` algorithm I wanted to split the image all the way down to the chunk.
+
+The algorithm looks as follows:
+```python
+def recur_decode(arr):
+    # base cases
+    # if arr rows length == 4:
+        # if the first row's length is 2
+            # decode and return
+        # if the columns can be split in half: (the next row is splittable)
+            # left, right = the left and right half of arr by element
+            # result_l = recur_decode(left)
+            # result_r = recur_decode(right)
+            # return result_l + result_r with or without a newline (depending on size of arr[i])
+        # else:
+           # let n = len(row), d = 2
+           # left, middle, right = [:(n-d)/2], [(n-d)/2:(n+d)/2], [(n+d)/2:] 
+           # (basically handling the middle and passing the ends to recursive calls, assuming they'll work)
+           # result_l = recur_decode(left)
+           # result_m = decode(middle)
+           # result_r = recur_decode(right)
+           # return result_l + result_m + result_r with or without a newline
+    # else if larger than 4:
+        # do the same as above, except:
+            # n = len(arr), d = 4
+            # slice arr by rows, not cols
+            # middle = recur_decode(middle) (since base cases have not been hit yet)  
+``` 
+
 #### Testing
 Below are results of testing iterative (current) implementation versus merge implementation:
 
 ![Iterative vs merge](https://github.com/roudiere/DoTTy/blob/master/img/ss/running_times.png)
+
+The results aren't surprising after following a similar analysis from above. The leading component is `O(n^2)`.
 
 Horizontal versus vertical iteration
 -------------------------------------
