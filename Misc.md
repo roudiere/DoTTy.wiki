@@ -63,11 +63,13 @@ Horizontal versus vertical iteration
 -------------------------------------
 When iterating through a 2-dimensional array, it is often better to iterate horizontally rather than vertically ([related text](http://lbrandy.com/blog/2009/03/more-cache-craziness/)).
 
-The current implementation uses horizontal iteration, with a quick pre-initialization beforehand:
+The current implementation uses horizontal iteration, with a quick `O(n)` pre-initialization beforehand:
 
 ![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iteration.png)
 
-Never really considering trying to implement vertical iteration, I decided to test both.
+I decided to put horizontal and vertical iteration to the test.
+
+*NOTE: At the time of testing, init/decode were still two separate operations.*
 
 Here are the results on randomly generated 2D boolean arrays:
 
@@ -77,7 +79,7 @@ where new is vertical iteration chunking and original is horizontal iteration ch
 
 The processes aren't equal in time complexity -- it was a bit more difficult to write a concise algorithm for DoTTy's chunking process, whereas the horizontal iteration algorithm was very intuitive.
 
-However, that may further show that horizontal iteration > vertical iteration.
+However, that may further show that `horizontal iteration > vertical iteration` for 2-dimensional arrays.
 
 #### Optimization
 I recently realized that decoding and iterating could (and most likely should) be done simultaneously, as decoding by itself is an `O(1)` operation. This would save time in the long run as less `O(n^2)` code then has to run.
@@ -99,18 +101,18 @@ The most intensive part of DoTTy was decoding; for `1920x1080` resolution images
 The reason for this was that the dictionary wasn't being used well. The dictionary is organized as follows:
 ```python
 self.u_braille = {
-    "key": [bool[], "str"],
+    "key": [chunk_rep, "str"],
     ...
 }
 ```
 where: 
-   * `bool[]` is the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page 
+   * `chunk_rep` is a `bool[]` representing the list of locations `[1, 4, 2, 5, 3, 6, 7, 8]` for the photo on [this](https://en.wikipedia.org/wiki/Braille_Patterns#Identifying,_naming_and_ordering) Wikipedia page 
    * `"key"` is which locations are `on` or `True`, and 
    * `"str"` is the Unicode character which is identical to the group.
 
-DoTTy originally used a linear search *and* `np.array_equal()` (which may or may not short circuit) to find the right character. As one can imagine, pairing this with iterating through the image one chunk at a time led to *terrible* performance.
+DoTTy originally used a linear search *and* `numpy.array_equal(chunk, chunk_rep)` (which may or may not short circuit) to find the right character. As one can imagine, pairing this with iterating through the image one chunk at a time led to *terrible* performance.
 
-The first optimization was to compare the length of the key with the number of `True` values in a chunk. This `O(1)` comparison would short-circuit the `np.array_equal()` comparison, speeding up the process. It definitely [helped](https://github.com/roudiere/DoTTy/blob/master/CHANGELOG.md#dotspydotblockconvert_chunk-1), but I still wasn't using my main data structure to its fullest.
+The first optimization was to compare the length of a key in `u_braille` with the number of `True` values in a chunk. This `O(1)` comparison would short-circuit the `numpy.array_equal()` comparison, speeding up the process by removing most of the search space. It definitely [helped](https://github.com/roudiere/DoTTy/blob/master/CHANGELOG.md#dotspydotblockconvert_chunk-1), but the primary data structure still wasn't being used to its potential.
 
 Dictionaries are most useful for searching; it's why I decided to implement one in the first place and went through the trouble of writing all of the keys.
 
@@ -122,7 +124,9 @@ Couldn't I just count to **8**, adding a number to a string if its corresponding
 
 Thus, a new solution was born.
 
-Keys could now be generated in constant time with no effort thanks to the way the dictionary was built and the nature of the problem, and the time it took DoTTy to run decreased significantly.
+Keys could now be generated in constant time with no effort thanks to the way the dictionary was built and the nature of the problem, and the time it took DoTTy to run decreased significantly. All with writing essentially a single line of code.
+
+![Key generating code](https://github.com/roudiere/DoTTy/blob/master/img/ss/key_gen_code.png)
 
 List comprehension
 ------------------
