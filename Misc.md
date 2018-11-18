@@ -65,7 +65,7 @@ When iterating through a 2-dimensional array, it is often better to iterate hori
 
 The current implementation uses horizontal iteration, with a quick `O(n)` pre-initialization beforehand:
 
-![Horizontal vs vertical iteration, 2D array]()
+![Horizontal vs vertical iteration, 2D array](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iteration.png)
 
 I decided to put horizontal and vertical iteration to the test.
 
