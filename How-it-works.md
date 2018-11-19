@@ -32,5 +32,6 @@ The process is split into four sections:
         1. Initialize and decode the remaining chunks using horizontal iterative chunking: **O(n<sup>2</sup>)**
            * Traverse the image horizontally, adding chunks to the ends of the original chunks in the container
            * `chunks * (size.X // RESOLUTION_FACTOR)`: *O(n) * O(n) = O(n<sup>2</sup>)*
+           ![Horizontal iterative chunking](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iter_chunk.png)
         1. Assemble the symbols into rows: **O(n)**
         1. Write each row to file: **O(n)**
