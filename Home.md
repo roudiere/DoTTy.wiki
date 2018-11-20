@@ -18,4 +18,4 @@ The output is stored in the `out/` directory.
 
 ![DoTTy process](https://github.com/roudiere/DoTTy/blob/master/img/ss/horiz_iter_chunk.png)
 
-You can find images of DoTTy's output [here](https://github.com/roudiere/DoTTy/wiki/Screenshots).
+You can find more images of DoTTy's output [here](https://github.com/roudiere/DoTTy/wiki/Screenshots).
