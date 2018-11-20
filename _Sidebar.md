@@ -1,7 +1,9 @@
+# DoTTy
 * [Home](https://github.com/roudiere/DoTTy/wiki)
 * [Getting started](https://github.com/roudiere/DoTTy/wiki/Getting-started)
 * [How to use](https://github.com/roudiere/DoTTy/wiki/How-to-use)
 ---
+# Additional info
 * [How it works](https://github.com/roudiere/DoTTy/wiki/How-it-works)
    * [`helpers.py`](https://github.com/roudiere/DoTTy/wiki/helpers.py)
    * [`dotty.py`](https://github.com/roudiere/DoTTy/wiki/DoTTy.py)
