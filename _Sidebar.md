@@ -1,4 +1,4 @@
-# DoTTy
+# `DoTTy`
 * [Home](https://github.com/roudiere/DoTTy/wiki)
 * [Getting started](https://github.com/roudiere/DoTTy/wiki/Getting-started)
 * [How to use](https://github.com/roudiere/DoTTy/wiki/How-to-use)
